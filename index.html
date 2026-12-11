@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261211">
 </head>
 <body>
 
@@ -71,10 +71,9 @@
       <p>For fun I build games (a JavaFX tower-defense game and a 3D escape game in C++ and OpenGL), and I've represented GUC at Model United Nations conferences.</p>
     </div>
     <p class="fun-fact"><span class="ff-label">Fun fact</span>I love travelling more than anything. I've been to 21 countries, not counting Egypt, and I can't wait to <code>countries++</code>.</p>
-    <figure class="travel">
-      <video class="travel-video" autoplay muted loop playsinline preload="metadata" poster="assets/travel_strip_poster.jpg" aria-label="Photo loop of the countries I've visited, one photo at a time">
-        <source src="assets/travel_strip.mp4" type="video/mp4">
-      </video>
+    <figure class="travel" aria-label="Photos from the countries I've visited">
+      <div class="tr-thumb"><img class="tr-img is-on" src="assets/travel/01.jpg" alt=""><img class="tr-img" alt=""></div>
+      <figcaption class="tr-text"><span class="tr-tag">home</span><span class="tr-country">Egypt</span><span class="tr-city">Giza</span></figcaption>
     </figure>
   </div>
 </section>
@@ -340,7 +339,26 @@
 </section>
 </main>
 <script>
-if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.travel-video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
+(function(){
+  var T=[["01.jpg", "Egypt", "Giza"], ["02.jpg", "Egypt", "Cairo"], ["03.jpg", "Egypt", "Sharm El Sheikh"], ["04.jpg", "Austria", "Salzburg"], ["05.jpg", "Austria", "Salzburg"], ["06.jpg", "Austria", "Salzburg"], ["07.jpg", "Belgium", "Brussels"], ["08.jpg", "Belgium", "Brussels"], ["09.jpg", "Belgium", "Brussels"], ["10.jpg", "Bulgaria", "Sofia"], ["11.jpg", "Bulgaria", "Sofia"], ["12.jpg", "Bulgaria", "Sofia"], ["13.jpg", "Czech Republic", "Prague"], ["14.jpg", "Czech Republic", "Prague"], ["15.jpg", "Czech Republic", "Prague"], ["16.jpg", "Denmark", "Copenhagen"], ["17.jpg", "Denmark", "Copenhagen"], ["18.jpg", "Denmark", "Copenhagen"], ["19.jpg", "Estonia", "Tallinn"], ["20.jpg", "Estonia", "Tallinn"], ["21.jpg", "Estonia", "Tallinn"], ["22.jpg", "Finland", "Lapland"], ["23.jpg", "Finland", "Lapland"], ["24.jpg", "Finland", "Helsinki"], ["25.jpg", "France", "Disneyland Paris"], ["26.jpg", "France", "Paris"], ["27.jpg", "France", "Nice"], ["28.jpg", "Germany", "Berlin"], ["29.jpg", "Germany", "Stuttgart"], ["30.jpg", "Germany", "Dresden"], ["31.jpg", "Greece", "Santorini"], ["32.jpg", "Greece", "Santorini"], ["33.jpg", "Greece", "Santorini"], ["34.jpg", "Hungary", "Budapest"], ["35.jpg", "Hungary", "Budapest"], ["36.jpg", "Hungary", "Budapest"], ["37.jpg", "Italy", "Venice"], ["38.jpg", "Italy", "Milan"], ["39.jpg", "Italy", "Rome"], ["40.jpg", "Monaco", "Monte Carlo"], ["41.jpg", "Monaco", "Monte Carlo"], ["42.jpg", "Monaco", "Monte Carlo"], ["43.jpg", "Netherlands", "Zaandam"], ["44.jpg", "Netherlands", "Zaandam"], ["45.jpg", "Netherlands", "Amsterdam"], ["46.jpg", "Norway", "Tromsø"], ["47.jpg", "Norway", "Tromsø"], ["48.jpg", "Norway", "Tromsø"], ["49.jpg", "Poland", "Kraków"], ["50.jpg", "Poland", "Warsaw"], ["51.jpg", "Poland", "Warsaw"], ["52.jpg", "Portugal", "Lagoa"], ["53.jpg", "Portugal", "Albufeira"], ["54.jpg", "Portugal", "Faro"], ["55.jpg", "Romania", "Bucharest"], ["56.jpg", "Romania", "Bucharest"], ["57.jpg", "Romania", "Bucharest"], ["58.jpg", "Spain", "Málaga"], ["59.jpg", "Spain", "Madrid"], ["60.jpg", "Spain", "Barcelona"], ["61.jpg", "Vatican City", "St. Peter's Square"], ["62.jpg", "Vatican City", "St. Peter's Square"], ["63.jpg", "Vatican City", "St. Peter's Square"]];
+  var box=document.querySelector('.travel'); if(!box) return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var imgs=box.querySelectorAll('.tr-img'), txt=box.querySelector('.tr-text'),
+      tag=box.querySelector('.tr-tag'), co=box.querySelector('.tr-country'), ci=box.querySelector('.tr-city');
+  var i=0, front=0;
+  function next(){
+    i=(i+1)%T.length; var d=T[i], back=imgs[1-front];
+    back.onload=function(){
+      back.classList.add('is-on'); imgs[front].classList.remove('is-on'); front=1-front;
+      txt.classList.add('is-fading');
+      setTimeout(function(){tag.textContent=d[1]==='Egypt'?'home':'countries++';co.textContent=d[1];ci.textContent=d[2];txt.classList.remove('is-fading');},180);
+      setTimeout(next,1300);
+    };
+    back.onerror=function(){setTimeout(next,1300);};
+    back.src='assets/travel/'+d[0];
+  }
+  setTimeout(next,1300);
+})();
 document.querySelectorAll('.copy-link').forEach(function(b){
   b.addEventListener('click',function(){
     var url=b.getAttribute('data-url'), label=b.querySelector('span');
