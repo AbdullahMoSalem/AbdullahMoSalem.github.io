@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261211">
+<link rel="stylesheet" href="style.css?v=20261211b">
 </head>
 <body>
 
@@ -346,12 +346,15 @@
   var imgs=box.querySelectorAll('.tr-img'), txt=box.querySelector('.tr-text'),
       tag=box.querySelector('.tr-tag'), co=box.querySelector('.tr-country'), ci=box.querySelector('.tr-city');
   var i=0, front=0;
+  function swap(el,val){ if(el.textContent===val) return; el.classList.add('is-fading'); setTimeout(function(){el.textContent=val;el.classList.remove('is-fading');},180); }
   function next(){
     i=(i+1)%T.length; var d=T[i], back=imgs[1-front];
     back.onload=function(){
       back.classList.add('is-on'); imgs[front].classList.remove('is-on'); front=1-front;
-      txt.classList.add('is-fading');
-      setTimeout(function(){tag.textContent=d[1]==='Egypt'?'home':'countries++';co.textContent=d[1];ci.textContent=d[2];txt.classList.remove('is-fading');},180);
+      var prev=T[(i-1+T.length)%T.length];
+      swap(tag, d[1]==='Egypt'?'home':'countries++');
+      if(d[1]!==prev[1]) swap(co, d[1]);
+      if(d[1]!==prev[1]||d[2]!==prev[2]) swap(ci, d[2]);
       setTimeout(next,1300);
     };
     back.onerror=function(){setTimeout(next,1300);};
