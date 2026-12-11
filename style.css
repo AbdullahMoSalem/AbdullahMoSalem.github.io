@@ -157,7 +157,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 
 /* contact icons */
 .contact{align-items:center}
-.contact-icons{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;position:relative}
+.contact-icons{flex:0 1 auto;display:grid;grid-template-columns:repeat(4,52px);gap:14px;justify-content:end;position:relative}
 .ci{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px}
 .ci-btn{position:relative;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff;background:transparent;border:1px solid var(--btn-line);cursor:pointer;padding:0;transition:background .15s,border-color .15s,transform .15s}
 .ci-btn .ico{width:22px;height:22px}
@@ -181,10 +181,17 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
 .pop-acts a:hover{background:var(--accent);color:#fff}
 .ico-s{width:15px;height:15px}
 @media (max-width:720px){
-  .contact-icons{justify-content:flex-start;gap:16px 12px}
+  .contact-icons{justify-content:start;grid-template-columns:repeat(4,64px);gap:16px 12px}
   .ci{position:static;width:64px}
   .ci-cap{display:block;text-align:center}
   .pop{left:0;right:0;bottom:auto;top:auto;transform:translateY(6px);width:auto;max-width:none;margin-top:0;position:absolute;inset:auto 0 calc(100% + 10px) 0}
   .ci:hover .pop,.ci:focus-within .pop{transform:translateY(0)}
   .pop::before{display:none}
+}
+.pop-acts button{display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:8px;background:var(--tag);color:var(--tag-ink);font:600 13px Inter,sans-serif;border:0;cursor:pointer}
+.pop-acts button:hover{background:var(--accent);color:#fff}
+@media (min-width:721px){
+  .ci:nth-child(4n) .pop{left:auto;right:-6px;transform:translateY(6px)}
+  .ci:nth-child(4n):hover .pop,.ci:nth-child(4n):focus-within .pop{transform:translateY(0)}
+  .ci:nth-child(4n) .pop::before{left:auto;right:26px;margin-left:0}
 }
