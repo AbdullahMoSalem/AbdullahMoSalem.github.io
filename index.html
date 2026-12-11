@@ -70,6 +70,11 @@
       <p>My strongest work is on the backend: Java and Spring Boot services, relational, document and graph databases, and the authentication and access-control layers that hold an application together. Alongside that I've done a lot of applied machine learning, from fine-tuning a pose-estimation model to building a Graph-RAG assistant and a genomics pipeline for my bachelor's thesis.</p>
       <p>For fun I build games (a JavaFX tower-defense game and a 3D escape game in C++ and OpenGL), and I've represented GUC at Model United Nations conferences.</p>
       <p class="fun-fact"><span class="ff-label">Fun fact</span>I love travelling more than anything. I've been to 21 countries, not counting Egypt, and I can't wait to <code>countries++</code>.</p>
+      <figure class="travel">
+        <video class="travel-video" autoplay muted loop playsinline preload="metadata" poster="assets/travel_poster.jpg" aria-label="Photo loop of the countries I've visited, three photos per country">
+          <source src="assets/travel.mp4" type="video/mp4">
+        </video>
+      </figure>
     </div>
   </div>
 </section>
@@ -335,6 +340,7 @@
 </section>
 </main>
 <script>
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.travel-video').forEach(function(v){v.removeAttribute('autoplay');v.pause();});}
 document.querySelectorAll('.copy-link').forEach(function(b){
   b.addEventListener('click',function(){
     var url=b.getAttribute('data-url'), label=b.querySelector('span');

@@ -195,3 +195,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;paddin
   .ci:nth-child(4n):hover .pop,.ci:nth-child(4n):focus-within .pop{transform:translateY(0)}
   .ci:nth-child(4n) .pop::before{left:auto;right:26px;margin-left:0}
 }
+.travel{margin:14px 0 0}
+.travel video{display:block;width:100%;height:auto;aspect-ratio:1200/620;border-radius:14px;background:var(--ink);box-shadow:0 10px 30px rgba(20,11,36,.18)}
